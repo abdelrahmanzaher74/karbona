@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Karbona</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="settings">Settings</string>
+    <string name="language">Language</string>
+    <string name="version">Version %1$s</string>
+    <string name="no_app">No app on this phone can open this</string>
+
+    <string name="welcome_title">Service visits, with or without internet</string>
+    <string name="welcome_text">Visits, photos, the customer\'s signature and the report are all on the phone. A copy goes to the office by itself when the internet is back.</string>
+    <string name="open_demo">Open the demo company</string>
+    <string name="have_code">I have a code from the office</string>
+    <string name="demo_note">The demo needs no internet and no account. What you write in it stays on this phone.</string>
+
+    <string name="sign_in">Sign in</string>
+    <string name="signing_in">Calling the office…</string>
+    <string name="sign_in_text">The office has an address and a code for each technician. Signing in needs a network once. After that you can work without one.</string>
+    <string name="office_address">Office address</string>
+    <string name="address_hint">For example 192.168.1.5:8080, as shown on the office computer</string>
+    <string name="bad_address">This address cannot be used. Outside the office network it must start with https</string>
+    <string name="code">Code</string>
+    <string name="wrong_code">The code is wrong, too old or already used. The office can make a new one.</string>
+    <string name="too_many">Too many wrong tries. Try again in a minute.</string>
+    <string name="no_answer">The office does not answer. Check the address, that the phone is on the same network, and that the office computer is on.</string>
+    <string name="strange_answer">Something answered at this address, but it is not a Karbona office. Check the address.</string>
+    <string name="someone_else">This code is for another technician, and this phone still has work that the office does not have. Whoever wrote it must sign in first with a new code, so that it can be sent.</string>
+
+    <string name="today">Today</string>
+    <string name="demo_company">%1$s · demo company</string>
+    <string name="late">From earlier days</string>
+    <string name="coming">Coming days</string>
+    <string name="no_visits">No visits today.</string>
+    <string name="call">Call</string>
+    <string name="map">Map</string>
+    <plurals name="visits">
+        <item quantity="one">%1$s visit</item>
+        <item quantity="other">%1$s visits</item>
+    </plurals>
+    <plurals name="photos">
+        <item quantity="one">%1$s photo</item>
+        <item quantity="other">%1$s photos</item>
+    </plurals>
+
+    <string name="not_sent">Not at the office yet: %1$s</string>
+    <string name="all_sent">The office has everything, last checked %1$s</string>
+    <string name="connecting">Calling the office…</string>
+    <string name="no_network">No network now</string>
+    <string name="waits_for_network">Saved here. It goes by itself when the internet is back</string>
+    <string name="office_not_answering">The office does not answer. It will try again by itself</string>
+    <string name="sending">Sending…</string>
+    <string name="signed_out">The office signed this phone out. Your work is safe here.</string>
+    <string name="new_code">Type a new code</string>
+    <string name="copy_waiting">The office copy is still here: %1$s</string>
+    <string name="copy_refused">The office does not take this copy. Your work is safe here, but tell the office.</string>
+    <string name="unsent_text">the text</string>
+    <string name="unsent_signature">the signature</string>
+    <string name="unsent_title">Not sent yet</string>
+    <string name="nothing_unsent">The office has everything</string>
+    <string name="nothing_unsent_text">Nothing is only on this phone.</string>
+    <string name="safe">These visits are saved on the phone, but the office does not have them yet.</string>
+    <string name="safe_no_network">No network. These visits are saved on the phone and go by themselves when the internet is back.</string>
+    <string name="safe_no_answer">The office does not answer. These visits are saved on the phone, and it will try again by itself.</string>
+    <string name="safe_office_error">The office answered with an error. These visits are saved on the phone, and the office should check its server.</string>
+    <string name="send_now">Send now</string>
+
+    <string name="visit_number">Visit %1$s</string>
+    <string name="on_my_way">I am on my way</string>
+    <string name="start_now">I am already there</string>
+    <string name="arrived">I am here, start the work</string>
+    <string name="cannot_do">Cannot be done</string>
+    <string name="cannot_finish">Cannot be finished</string>
+    <string name="to_sign">Finish and sign</string>
+    <string name="go_on">Go on with the work</string>
+    <string name="open_report">Report</string>
+    <string name="taken_away">The office gave this visit to someone else or cancelled it. The work you did is saved and is still sent.</string>
+    <string name="office_says">Note from the office</string>
+    <string name="last_time">Last time</string>
+    <string name="no_last_time">First visit to this customer</string>
+    <string name="whole_history">All earlier visits</string>
+    <string name="all_fine">%1$s, no problems</string>
+    <string name="checklist">Steps</string>
+    <string name="take_before">Photo before the work</string>
+    <string name="take_after">Photo after the work</string>
+    <string name="from_gallery">From the gallery</string>
+    <string name="remove_photo">Remove photo %1$s</string>
+    <string name="bad_photo">The photo was not saved. Try again.</string>
+    <string name="readings">Readings</string>
+    <string name="parts">Parts</string>
+    <string name="parts_and_price">Parts and price</string>
+    <string name="add_part">Add a part</string>
+    <string name="remove_part">Remove %1$s</string>
+    <string name="part_name">Name of the part</string>
+    <string name="part_count">Quantity</string>
+    <string name="part_price">Price of one</string>
+    <string name="labour">Labour</string>
+    <string name="pounds">EGP</string>
+    <string name="total">Total</string>
+    <string name="notes">Notes</string>
+    <string name="notes_label">For the customer and the office</string>
+    <string name="why_stop">Why was it not finished?</string>
+    <string name="stop_note">Details, if any</string>
+    <string name="stop_save">Save the reason</string>
+
+    <string name="sign_title">Customer\'s signature</string>
+    <string name="before_signing">Before signing, these are still missing:</string>
+    <string name="forgot_checks">Steps that were not checked</string>
+    <string name="forgot_before">A photo before the work</string>
+    <string name="forgot_after">A photo after the work</string>
+    <string name="forgot_price">Labour or parts</string>
+    <string name="payment">Payment</string>
+    <string name="collected">Paid now</string>
+    <string name="paid_all">Paid in full</string>
+    <string name="still_to_pay">Still to pay</string>
+    <string name="signature">Signature</string>
+    <string name="signer">Name of the person signing</string>
+    <string name="sign_here">Sign here with a finger</string>
+    <string name="clear">Clear</string>
+    <string name="will_not_sign">Nobody will sign</string>
+    <string name="will_sign">Someone will sign</string>
+    <string name="why_unsigned">Why will nobody sign?</string>
+    <string name="sign_done">Save and finish the visit</string>
+
+    <string name="report">Report</string>
+    <string name="report_number">Report %1$s</string>
+    <string name="report_page">Page %1$s of %2$s of the report</string>
+    <string name="drawing_report">Drawing the report…</string>
+    <string name="send_report">Send the report to the customer</string>
+    <string name="share_note">A PDF file, for WhatsApp or any other app.</string>
+
+    <string name="history">History</string>
+    <string name="no_device">No particular device</string>
+    <string name="serial">No.</string>
+    <string name="problems">Problems found</string>
+
+    <string name="demo_explained">Not a real company, only for trying the app. Nothing leaves this phone.</string>
+    <string name="leave_demo">Close the demo</string>
+    <string name="leave_demo_text">Everything written in the demo is deleted, and the first screen comes back.</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_out_text">The visits are deleted from this phone. The office keeps them.</string>
+    <string name="sign_out_lost">Some work is not at the office yet. Signing out now loses it.</string>
+    <string name="sign_out_sure">Yes, sign out and delete</string>
+</resources>

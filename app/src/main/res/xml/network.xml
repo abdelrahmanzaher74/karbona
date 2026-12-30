@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An office computer on the same Wi-Fi has no certificate. The app itself refuses plain http to any address that is
+     not a private one: see officeAddress() in core/src/main/kotlin/Office.kt -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration" />
+</network-security-config>

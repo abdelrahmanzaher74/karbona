@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="app_name">كربونة</string>
+    <string name="back">رجوع</string>
+    <string name="cancel">إلغاء</string>
+    <string name="add">ضيف</string>
+    <string name="settings">الإعدادات</string>
+    <string name="language">اللغة</string>
+    <string name="version">الإصدار %1$s</string>
+    <string name="no_app">مفيش تطبيق على الموبايل يفتح ده</string>
+
+    <string name="welcome_title">زيارات الصيانة، بنت أو من غير نت</string>
+    <string name="welcome_text">الزيارات والصور وإمضا العميل والتقرير، كله على الموبايل. ونسخة بتوصل المكتب لوحدها أول ما النت يرجع.</string>
+    <string name="open_demo">افتح الشركة التجريبية</string>
+    <string name="have_code">معايا كود من المكتب</string>
+    <string name="demo_note">التجربة شغالة من غير نت ومن غير حساب، وكل اللي يتكتب فيها يفضل على الموبايل ده بس.</string>
+
+    <string name="sign_in">دخول</string>
+    <string name="signing_in">بيتصل بالمكتب…</string>
+    <string name="sign_in_text">المكتب عنده عنوان وكود لكل فني. الدخول محتاج نت مرة واحدة، وبعدها الشغل من غير نت عادي.</string>
+    <string name="office_address">عنوان المكتب</string>
+    <string name="address_hint">مثلا 192.168.1.5:8080، زي ما ظاهر على كمبيوتر المكتب</string>
+    <string name="bad_address">العنوان مش مظبوط. برا شبكة المكتب لازم يبدأ بـ https</string>
+    <string name="code">الكود</string>
+    <string name="wrong_code">الكود غلط أو انتهى أو اتستعمل قبل كده. المكتب يقدر يعمل كود جديد.</string>
+    <string name="too_many">محاولات كتير غلط. جرّب تاني بعد دقيقة.</string>
+    <string name="no_answer">المكتب مابيردش. راجع العنوان، وإن الموبايل على نفس الشبكة، وإن كمبيوتر المكتب شغال.</string>
+    <string name="strange_answer">العنوان ده رد، بس مش رد مكتب كربونة. راجع العنوان.</string>
+    <string name="someone_else">الكود ده لفني تاني، وعلى الموبايل شغل لسه ماوصلش المكتب. اللي كتب الشغل يدخل بكود جديد باسمه الأول عشان يتبعت.</string>
+
+    <string name="today">النهارده</string>
+    <string name="demo_company">%1$s · شركة تجريبية</string>
+    <string name="late">من أيام فاتت</string>
+    <string name="coming">الأيام الجاية</string>
+    <string name="no_visits">مفيش زيارات النهارده.</string>
+    <string name="call">اتصال</string>
+    <string name="map">الخريطة</string>
+    <plurals name="visits">
+        <item quantity="zero">%1$s زيارة</item>
+        <item quantity="one">زيارة واحدة</item>
+        <item quantity="two">زيارتين</item>
+        <item quantity="few">%1$s زيارات</item>
+        <item quantity="many">%1$s زيارة</item>
+        <item quantity="other">%1$s زيارة</item>
+    </plurals>
+    <plurals name="photos">
+        <item quantity="zero">%1$s صورة</item>
+        <item quantity="one">صورة واحدة</item>
+        <item quantity="two">صورتين</item>
+        <item quantity="few">%1$s صور</item>
+        <item quantity="many">%1$s صورة</item>
+        <item quantity="other">%1$s صورة</item>
+    </plurals>
+
+    <string name="not_sent">لسه ماوصلش المكتب: %1$s</string>
+    <string name="all_sent">كله وصل المكتب، آخر مرة %1$s</string>
+    <string name="connecting">بيتصل بالمكتب…</string>
+    <string name="no_network">مفيش نت دلوقتي</string>
+    <string name="waits_for_network">محفوظ هنا، وهيتبعت لوحده لما النت يرجع</string>
+    <string name="office_not_answering">المكتب مابيردش. هتتجرب تاني لوحدها</string>
+    <string name="sending">بيتبعت…</string>
+    <string name="signed_out">المكتب قفل الدخول من الموبايل ده. الشغل محفوظ هنا.</string>
+    <string name="new_code">اكتب كود جديد</string>
+    <string name="copy_waiting">نسخة المكتب لسه هنا: %1$s</string>
+    <string name="copy_refused">المكتب مش قابل النسخة دي. الشغل محفوظ هنا، والمكتب لازم يعرف.</string>
+    <string name="unsent_text">الكلام</string>
+    <string name="unsent_signature">الإمضا</string>
+    <string name="unsent_title">اللي لسه ماوصلش</string>
+    <string name="nothing_unsent">كله وصل المكتب</string>
+    <string name="nothing_unsent_text">مفيش حاجة على الموبايل ده بس.</string>
+    <string name="safe">الزيارات دي محفوظة على الموبايل، ولسه ماوصلتش المكتب.</string>
+    <string name="safe_no_network">مفيش نت. الزيارات دي محفوظة على الموبايل، وهتتبعت لوحدها لما النت يرجع.</string>
+    <string name="safe_no_answer">المكتب مابيردش. الزيارات دي محفوظة على الموبايل، وهتتجرب تاني لوحدها.</string>
+    <string name="safe_office_error">المكتب رد بغلط. الزيارات دي محفوظة على الموبايل، والمكتب لازم يراجع السيرفر.</string>
+    <string name="send_now">ابعت دلوقتي</string>
+
+    <string name="visit_number">زيارة %1$s</string>
+    <string name="on_my_way">أنا في الطريق</string>
+    <string name="start_now">وصلت خلاص</string>
+    <string name="arrived">وصلت، نبدأ الشغل</string>
+    <string name="cannot_do">مش هتتعمل</string>
+    <string name="cannot_finish">مش هتكمل</string>
+    <string name="to_sign">خلصت، العميل يمضي</string>
+    <string name="go_on">كمّل الشغل</string>
+    <string name="open_report">التقرير</string>
+    <string name="taken_away">المكتب نقل الزيارة دي أو لغاها. الشغل اللي اتعمل محفوظ وبيتبعت برضه.</string>
+    <string name="office_says">ملاحظة المكتب</string>
+    <string name="last_time">آخر مرة</string>
+    <string name="no_last_time">أول زيارة للعميل ده</string>
+    <string name="whole_history">كل اللي فات</string>
+    <string name="all_fine">%1$s، من غير مشاكل</string>
+    <string name="checklist">خطوات الشغل</string>
+    <string name="take_before">صوّر قبل الشغل</string>
+    <string name="take_after">صوّر بعد الشغل</string>
+    <string name="from_gallery">من الصور</string>
+    <string name="remove_photo">شيل الصورة %1$s</string>
+    <string name="bad_photo">الصورة ماتحفظتش. جرّب تاني.</string>
+    <string name="readings">القياسات</string>
+    <string name="parts">قطع الغيار</string>
+    <string name="parts_and_price">القطع والسعر</string>
+    <string name="add_part">ضيف قطعة</string>
+    <string name="remove_part">شيل %1$s</string>
+    <string name="part_name">اسم القطعة</string>
+    <string name="part_count">العدد</string>
+    <string name="part_price">سعر الواحدة</string>
+    <string name="labour">أجرة الشغل</string>
+    <string name="pounds">ج.م</string>
+    <string name="total">الإجمالي</string>
+    <string name="notes">الملاحظات</string>
+    <string name="notes_label">للعميل والمكتب</string>
+    <string name="why_stop">ليه ماكملتش؟</string>
+    <string name="stop_note">تفاصيل لو فيه</string>
+    <string name="stop_save">احفظ السبب</string>
+
+    <string name="sign_title">إمضا العميل</string>
+    <string name="before_signing">قبل الإمضا، دي لسه ناقصة:</string>
+    <string name="forgot_checks">خطوات ماتراجعتش</string>
+    <string name="forgot_before">صورة قبل الشغل</string>
+    <string name="forgot_after">صورة بعد الشغل</string>
+    <string name="forgot_price">أجرة أو قطع غيار</string>
+    <string name="payment">الحساب</string>
+    <string name="collected">المدفوع دلوقتي</string>
+    <string name="paid_all">اتدفع كله</string>
+    <string name="still_to_pay">الباقي</string>
+    <string name="signature">الإمضا</string>
+    <string name="signer">اسم اللي بيمضي</string>
+    <string name="sign_here">الإمضا هنا بالصباع</string>
+    <string name="clear">امسح</string>
+    <string name="will_not_sign">محدش هيمضي</string>
+    <string name="will_sign">فيه إمضا</string>
+    <string name="why_unsigned">ليه محدش هيمضي؟</string>
+    <string name="sign_done">احفظ وخلّص الزيارة</string>
+
+    <string name="report">التقرير</string>
+    <string name="report_number">تقرير %1$s</string>
+    <string name="report_page">صفحة %1$s من %2$s في التقرير</string>
+    <string name="drawing_report">التقرير بيتجهز…</string>
+    <string name="send_report">ابعت التقرير للعميل</string>
+    <string name="share_note">ملف PDF، يتبعت واتساب أو بأي تطبيق.</string>
+
+    <string name="history">اللي فات</string>
+    <string name="no_device">من غير جهاز محدد</string>
+    <string name="serial">رقم</string>
+    <string name="problems">مشاكل اتلقت</string>
+
+    <string name="demo_explained">شركة مش حقيقية للتجربة. مفيش حاجة بتطلع برا الموبايل ده.</string>
+    <string name="leave_demo">اقفل التجربة</string>
+    <string name="leave_demo_text">هيتمسح كل اللي اتكتب في التجربة، ونرجع لأول شاشة.</string>
+    <string name="sign_out">خروج</string>
+    <string name="sign_out_text">الزيارات هتتمسح من الموبايل ده، وهتفضل عند المكتب.</string>
+    <string name="sign_out_lost">فيه شغل لسه ماوصلش المكتب. الخروج دلوقتي هيضيّعه.</string>
+    <string name="sign_out_sure">أيوه، خروج ومسح</string>
+</resources>

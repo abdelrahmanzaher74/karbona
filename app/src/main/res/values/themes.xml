@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="copy">#FFD93B</color>
+    <color name="carbon">#4A2A9E</color>
+    <color name="ground">#EFECF3</color>
+
+    <style name="Theme.Karbona" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:forceDarkAllowed" xmlns:tools="http://schemas.android.com/tools" tools:targetApi="29">false</item>
+    </style>
+</resources>

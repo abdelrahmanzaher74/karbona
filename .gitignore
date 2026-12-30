@@ -1,0 +1,14 @@
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
+*.iml
+*.jks
+*.keystore
+keystore.properties
+*.apk
+# What the office server saves when it is started from this folder
+office-data/
+# Private notes, kept on the laptop only
+notes/
