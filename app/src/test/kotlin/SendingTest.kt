@@ -34,6 +34,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -72,7 +75,16 @@ class SendingTest {
 
     /** What the connection does to an answer, after the office has already done its part. */
     private var onAnswer: () -> Unit = {}
-    private val client = officeClient().newBuilder().addInterceptor(Interceptor { chain -> chain.proceed(chain.request()).also { onAnswer() } }).build()
+
+    /** A network that answers a photo with its own page and never passes it on. */
+    private var hotel = false
+    private val client = officeClient().newBuilder().addInterceptor(Interceptor { chain ->
+        if (hotel && chain.request().method == "PUT") {
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK").body("<html>Welcome</html>".toResponseBody()).build()
+        } else {
+            chain.proceed(chain.request()).also { onAnswer() }
+        }
+    }).build()
 
     @Before
     fun open() = runBlocking {
@@ -191,6 +203,17 @@ class SendingTest {
         workAndFinish()
         repeat(10) { assertEquals(Problem.NO_ANSWER, send()) }
         server = Server(office, port).start()
+        assertNull(send())
+        assertOneFullReport()
+    }
+
+    @Test
+    fun aPageOfTheNetworkIsNotTheOffice() = runBlocking {
+        workAndFinish()
+        hotel = true
+        assertEquals(Problem.OFFICE_ERROR, send())
+        assertEquals(Unsent(photos = 2, signature = true), unsent()[visit])
+        hotel = false
         assertNull(send())
         assertOneFullReport()
     }

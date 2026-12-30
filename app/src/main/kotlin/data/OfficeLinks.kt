@@ -54,7 +54,10 @@ class HttpOffice(private val client: OkHttpClient, private val server: String, p
         return ask(signed("sync").post(body)) { it.checked().read(SyncAnswer.serializer()) }
     }
 
-    override suspend fun sendFile(file: FileToSend) = ask(signed("files/${file.name}").put(file.file.asRequestBody(FILE))) { it.checked(); Unit }
+    override suspend fun sendFile(file: FileToSend) = ask(signed("files/${file.name}").put(file.file.asRequestBody(FILE))) {
+        // The office says 204. Anything else that looks fine is a page of the network in between, and the photo did not arrive
+        if (it.checked().code != 204) throw OfficeProblem(Problem.OFFICE_ERROR)
+    }
 
     private fun signed(path: String) = Request.Builder().url("$server/api/$path").header("Authorization", "Bearer $token")
 

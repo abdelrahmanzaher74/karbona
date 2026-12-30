@@ -80,23 +80,32 @@ def fill(label, text, scroll=False):
 def take_photo(button):
     """Presses the buttons of the emulator's camera app, whatever it asks first."""
     tap(wait(button, scroll=True))
-    end = time.time() + 120
-    seen = []
+    end = time.time() + 150
+    seen, presses, next_press = [], 0, 0
     while time.time() < end:
         seen = nodes()
         if any(n["package"] == APP for n in seen):
             return
-        for wanted in ("done_button", "shutter_button", "permission_allow_foreground_only_button", "permission_allow_button", "permission_deny_button", "button2"):
-            found = [n for n in seen if n["resource-id"].endswith("/" + wanted) and n["enabled"] == "true"]
-            if found:
-                tap(found[0])
-                break
-        else:
-            next_page = [n for n in seen if words(n).strip().upper() in ("NEXT", "DENY", "OK", "GOT IT")]
-            if next_page:
-                tap(next_page[0])
+
+        def button_called(*names):
+            return next((n for name in names for n in seen if n["resource-id"].endswith("/" + name) and n["enabled"] == "true"), None)
+
+        answer = button_called("done_button", "permission_allow_foreground_only_button", "permission_allow_button", "permission_deny_button", "button2")
+        answer = answer or next((n for n in seen if words(n).strip().upper() in ("NEXT", "DENY", "OK", "GOT IT")), None)
+        if answer:
+            tap(answer)
+        elif button_called("shutter_button") and time.time() > next_press:
+            # One photo takes a slow emulator some seconds, and a second press would start it again
+            if presses % 2 == 0:
+                tap(button_called("shutter_button"))
+            else:
+                adb("shell", "input", "keyevent", "KEYCODE_CAMERA")
+            presses += 1
+            next_press = time.time() + 15
         time.sleep(1)
-    give_up("the camera did not come back", seen)
+    log = adb("logcat", "-d", "-t", "3000", check=False).splitlines()
+    print("\n".join([line for line in log if "CAM" in line or "amera" in line][-50:]))
+    give_up(f"the camera did not come back after {presses} presses", seen)
 
 
 def airplane(on):
