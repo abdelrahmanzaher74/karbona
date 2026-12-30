@@ -42,15 +42,14 @@ tasks.processResources {
 // One file that runs anywhere with Java 17: java -jar karbona-office.jar
 tasks.register<Jar>("officeJar") {
     archiveFileName = "karbona-office.jar"
+    // SQLite comes for every system there is. Offices have Windows, Linux or a Mac
+    val systems = listOf("Windows/x86_64", "Linux/x86_64", "Linux/aarch64", "Mac/x86_64", "Mac/aarch64").map { "org/sqlite/native/$it/" }
     manifest.attributes("Main-Class" to application.mainClass.get(), "Enable-Native-Access" to "ALL-UNNAMED")
     from(sourceSets.main.get().output)
     dependsOn(configurations.runtimeClasspath)
     from({ configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) } }) {
         exclude("META-INF/*.SF", "META-INF/*.RSA", "META-INF/*.DSA", "META-INF/versions/**", "module-info.class")
-        // SQLite comes for every system there is. Offices have Windows, Linux or a Mac
-        exclude { file -> file.path.startsWith("org/sqlite/native/") && !file.isDirectory && systems.none { file.path.startsWith("org/sqlite/native/$it/") } }
+        exclude { file -> file.path.startsWith("org/sqlite/native/") && !file.isDirectory && systems.none { file.path.startsWith(it) } }
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
-
-val systems = listOf("Windows/x86_64", "Linux/x86_64", "Linux/aarch64", "Mac/x86_64", "Mac/aarch64")

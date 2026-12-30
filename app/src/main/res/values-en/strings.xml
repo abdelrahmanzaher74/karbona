@@ -115,13 +115,13 @@
     <string name="paid_all">Paid in full</string>
     <string name="still_to_pay">Still to pay</string>
     <string name="signature">Signature</string>
-    <string name="signer">Name of the person signing</string>
+    <string name="signer">Signed by</string>
     <string name="sign_here">Sign here with a finger</string>
     <string name="clear">Clear</string>
     <string name="will_not_sign">Nobody will sign</string>
     <string name="will_sign">Someone will sign</string>
     <string name="why_unsigned">Why will nobody sign?</string>
-    <string name="sign_done">Save and finish the visit</string>
+    <string name="sign_done">Save and finish</string>
 
     <string name="report">Report</string>
     <string name="report_number">Report %1$s</string>

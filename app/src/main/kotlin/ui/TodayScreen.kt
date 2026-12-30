@@ -163,7 +163,7 @@ private fun SendingLine(state: TodayState, zone: ZoneId, today: LocalDate, onUns
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
         if (!dark && state.account.sentAt != null) Icon(Icons.sent, null, tint = Paper.carbon)
-        Column {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(text, color = if (dark) Paper.white else Paper.ink, style = if (dark) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium)
             detail?.let { Text(it, color = if (dark) Paper.copy else Paper.soft, style = MaterialTheme.typography.bodyMedium) }
         }
@@ -176,7 +176,7 @@ fun VisitCard(row: VisitRow, unsent: Unsent?, zone: ZoneId, withDay: Boolean, on
     val visit = row.visit
     val sentBefore = unsent == null && row.revision > 0
     Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(Paper.white).then(if (sentBefore) Modifier.tornBottom() else Modifier).clickable(onClick = onOpen)) {
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), Arrangement.spacedBy(4.dp)) {
             FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
                 val time = timeText(visit.at, zone, language)
                 Text(if (withDay) "${dayText(dayOf(visit.at, zone), language)}  $time" else time, style = if (withDay) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium)

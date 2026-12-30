@@ -81,6 +81,8 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: start; padding: 5px 0; border-bottom: 1px solid var(--line); }
 th { color: var(--soft); font-weight: 400; }
 td { color: var(--carbon); }
+/* Before and after stand next to each other when there is room */
+.report .shots { display: inline-block; vertical-align: top; margin: 0; margin-inline-end: 24px; }
 .photos { display: flex; flex-wrap: wrap; gap: 10px; }
 .photos img { width: 240px; height: 180px; object-fit: cover; display: block; }
 .signature img { height: 110px; display: block; }

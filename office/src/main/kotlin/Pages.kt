@@ -158,9 +158,9 @@ class Pages(private val office: Office) {
                 is Section.Photos -> section.files.joinToString("", "<div class=photos>", "</div>") { photo(request, it, section.title) }
                 is Section.Sign -> "<p class=written>${esc(section.name)}</p>" + section.file?.let { "<div class=signature>${photo(request, it, section.title)}</div>" }.orEmpty()
             }
-            "<section><h3>${esc(section.title)}</h3>$body</section>"
+            "<section${if (section is Section.Photos) " class=shots" else ""}><h3>${esc(section.title)}</h3>$body</section>"
         }
-        return """<article class="sheet report"><header><div><strong>${esc(report.company.name)}</strong><span>${esc(report.company.phone)}</span></div>
+        return """<article class="sheet report"><header><div><strong>${esc(report.company.name)}</strong><bdi dir="ltr">${esc(report.company.phone)}</bdi></div>
             <div class="number">${esc(report.title)} <b>${esc(report.number)}</b></div><b class="stamp ${state.name.lowercase()}">${esc(report.stamp)}</b></header>$sections</article>"""
     }
 

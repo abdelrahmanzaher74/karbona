@@ -1,6 +1,7 @@
 package io.github.abdelrahmanzaher74.karbona.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -49,7 +50,7 @@ fun UnsentContent(state: TodayState, onBack: () -> Unit, onVisit: (String) -> Un
     for (row in state.visits.filter { it.id in state.unsent }) {
         val unsent = state.unsent.getValue(row.id)
         Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(Paper.white).clickable { onVisit(row.id) }) {
-            Column(Modifier.padding(16.dp)) {
+            Column(Modifier.padding(16.dp), Arrangement.spacedBy(4.dp)) {
                 Text(row.visit.customer.name, style = MaterialTheme.typography.titleMedium)
                 Label("${stringResource(R.string.visit_number, row.visit.number)} · ${row.visit.job.words[language]}")
             }
