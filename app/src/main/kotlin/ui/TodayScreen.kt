@@ -13,13 +13,18 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -101,8 +106,10 @@ fun TodayContent(state: TodayState, today: LocalDate, zone: ZoneId, onVisit: (St
     val days = state.visits.byDay(
         today.atStartOfDay(zone).toInstant().toEpochMilli(), today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli(),
     )
+    // The colours go to the edge of the glass, the words stay clear of the bars and the camera hole
+    val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
     Column(Modifier.fillMaxSize().background(Paper.ground)) {
-        Row(Modifier.fillMaxWidth().background(Paper.copy).statusBarsPadding().padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().background(Paper.copy).statusBarsPadding().windowInsetsPadding(sides).padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.today), Modifier.semantics { heading() }, style = MaterialTheme.typography.displaySmall)
                 Text(dayText(today, language), style = MaterialTheme.typography.bodyLarge)
@@ -113,8 +120,8 @@ fun TodayContent(state: TodayState, today: LocalDate, zone: ZoneId, onVisit: (St
             }
             IconButton(onSettings, Modifier.size(56.dp)) { Icon(Icons.settings, stringResource(R.string.settings)) }
         }
-        SendingLine(state, zone, today, onUnsent, onNewCode)
-        LazyColumn(Modifier.fillMaxSize().navigationBarsPadding(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SendingLine(state, zone, today, sides, onUnsent, onNewCode)
+        LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().windowInsetsPadding(sides), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             section(days.late, R.string.late, zone, state, onVisit, withDay = true)
             if (days.today.isEmpty()) {
                 item { Text(stringResource(R.string.no_visits), Modifier.padding(vertical = 24.dp), style = MaterialTheme.typography.bodyLarge) }
@@ -133,7 +140,7 @@ private fun LazyListScope.section(visits: List<VisitRow>, title: Int?, zone: Zon
 
 /** Always there, so nobody has to guess whether the office has the work. */
 @Composable
-private fun SendingLine(state: TodayState, zone: ZoneId, today: LocalDate, onUnsent: () -> Unit, onNewCode: () -> Unit) {
+private fun SendingLine(state: TodayState, zone: ZoneId, today: LocalDate, sides: WindowInsets, onUnsent: () -> Unit, onNewCode: () -> Unit) {
     val signedOut = state.account.problem == Problem.SIGNED_OUT
     val waiting = state.unsent.isNotEmpty()
     val photos = state.unsent.values.sumOf { it.photos }
@@ -159,7 +166,7 @@ private fun SendingLine(state: TodayState, zone: ZoneId, today: LocalDate, onUns
     Row(
         Modifier.fillMaxWidth().background(if (dark) Paper.ink else Paper.white)
             .clickable(role = Role.Button, onClick = if (signedOut) onNewCode else onUnsent)
-            .heightIn(min = 52.dp).padding(horizontal = 20.dp, vertical = 10.dp),
+            .windowInsetsPadding(sides).heightIn(min = 52.dp).padding(horizontal = 20.dp, vertical = 10.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
         if (!dark && state.account.sentAt != null) Icon(Icons.sent, null, tint = Paper.carbon)

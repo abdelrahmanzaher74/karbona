@@ -108,6 +108,13 @@ def take_photo(button):
     give_up(f"the camera did not come back after {presses} presses", seen)
 
 
+def prepare_camera():
+    """The camera app of Android 8 forgets who asked for the photo while it asks for its own permissions. So it gets them first."""
+    for package in re.findall(r"package:(\S*camera\S*)", adb("shell", "pm", "list", "packages")):
+        for permission in ("CAMERA", "RECORD_AUDIO", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"):
+            adb("shell", "pm", "grant", package, f"android.permission.{permission}", check=False)
+
+
 def airplane(on):
     if int(adb("shell", "getprop", "ro.build.version.sdk")) >= 30:
         adb("shell", "cmd", "connectivity", "airplane-mode", "enable" if on else "disable")
@@ -143,6 +150,7 @@ def sign_and_install():
 
 
 sign_and_install()
+prepare_camera()
 adb("logcat", "-c", check=False)
 airplane(True)
 start()

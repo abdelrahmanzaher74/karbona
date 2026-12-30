@@ -61,6 +61,18 @@ android {
     }
 }
 
+// Robolectric would download its Android in the middle of a test, and the test fails when that does. Gradle tries again and keeps it
+val androidForTests: Configuration by configurations.creating { isTransitive = false }
+val copyAndroidForTests = tasks.register<Sync>("androidForTests") {
+    from(androidForTests)
+    into(layout.buildDirectory.dir("android-for-tests"))
+}
+tasks.withType<Test>().configureEach {
+    dependsOn(copyAndroidForTests)
+    systemProperty("robolectric.offline", "true")
+    systemProperty("robolectric.dependency.dir", layout.buildDirectory.dir("android-for-tests").get().asFile.path)
+}
+
 dependencies {
     implementation(project(":core"))
 
@@ -87,13 +99,13 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.exifinterface)
 
-
     debugImplementation(libs.compose.tooling)
     debugImplementation(libs.compose.test.manifest)
 
     testImplementation(project(":office"))
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    androidForTests(libs.robolectric.android)
     testImplementation(libs.test.junit)
     testImplementation(libs.coroutines.test)
     testImplementation(platform(libs.compose.bom))
