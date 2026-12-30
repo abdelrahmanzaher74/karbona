@@ -99,6 +99,7 @@ interface KarbonaDao {
     @Query("SELECT * FROM files WHERE NOT sent AND name NOT IN (:tried) ORDER BY createdAt LIMIT 1") suspend fun nextFile(tried: Set<String>): FileRow?
     @Query("UPDATE files SET sent = 1 WHERE name = :name") suspend fun fileSent(name: String)
     @Query("DELETE FROM files WHERE name = :name") suspend fun deleteFile(name: String)
+    @Query("SELECT COUNT(*) FROM visits WHERE work LIKE '%' || :name || '%'") suspend fun visitsWithFile(name: String): Int
 
     @Query("SELECT (SELECT COUNT(*) FROM outbox) + (SELECT COUNT(*) FROM files WHERE NOT sent)") suspend fun unsentLines(): Int
 

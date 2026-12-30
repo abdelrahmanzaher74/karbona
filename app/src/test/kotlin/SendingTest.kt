@@ -252,6 +252,24 @@ class SendingTest {
     }
 
     @Test
+    fun theSamePictureInTwoVisits() = runBlocking {
+        val second = office.addVisit(row()!!.customer, null, JobType.OTHER, System.currentTimeMillis(), "", technician)
+        assertNull(send())
+        val name = photos.keep(picture(Color.BLUE))!!
+        for (id in listOf(visit, second)) {
+            data.change(id) { start(it) }
+            assertTrue(data.addPhoto(id, PhotoKind.BEFORE, photos.keep(picture(Color.BLUE))!!))
+            assertFalse("only once in a visit", data.addPhoto(id, PhotoKind.AFTER, name))
+        }
+        data.removePhoto(second, name)
+        assertTrue("the first visit still needs it", photos.file(name).exists())
+        assertNull(send())
+        assertNotNull(office.file(name))
+        data.removePhoto(visit, name)
+        assertFalse(photos.file(name).exists())
+    }
+
+    @Test
     fun aPhotoIsMadeSmallAndLosesItsPlace() = runBlocking {
         val large = File(folder.newFolder(), "large.jpg")
         large.outputStream().use { Bitmap.createBitmap(4000, 3000, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.JPEG, 90, it) }

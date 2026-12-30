@@ -49,6 +49,7 @@ class WholeAppTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     private val shared = CopyOnWriteArrayList<Uri>()
+    private var taken = 0
     private val arguments = InstrumentationRegistry.getArguments()
 
     /** The camera app and the share sheet belong to the phone, so the test answers for them. */
@@ -58,7 +59,7 @@ class WholeAppTest {
         intending(hasAction(MediaStore.ACTION_IMAGE_CAPTURE)).respondWithFunction { intent ->
             val output = IntentCompat.getParcelableExtra(intent, MediaStore.EXTRA_OUTPUT, Uri::class.java)!!
             val photo = Bitmap.createBitmap(3000, 4000, Bitmap.Config.ARGB_8888)
-            Canvas(photo).apply { drawColor(Color.rgb(160, 190, 200)); drawRect(300f, 1200f, 2700f, 2200f, Paint().apply { color = Color.WHITE }) }
+            Canvas(photo).apply { drawColor(Color.rgb(160, 190, 200 + taken++)); drawRect(300f, 1200f, 2700f, 2200f, Paint().apply { color = Color.WHITE }) }
             compose.activity.contentResolver.openOutputStream(output)!!.use { photo.compress(Bitmap.CompressFormat.JPEG, 90, it) }
             ActivityResult(Activity.RESULT_OK, null)
         }

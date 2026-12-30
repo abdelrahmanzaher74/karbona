@@ -59,6 +59,7 @@ class PhoneData @Inject constructor(
     /** Returns false when nothing changed, for example after a second tap on the same button. */
     suspend fun change(visit: String, change: Work.(now: Long) -> Work): Boolean = database.withTransaction { changeRow(visit, null, change) }
 
+    /** False when nothing was added, for example because this visit already has the same picture. */
     suspend fun addPhoto(visit: String, kind: PhotoKind, name: String): Boolean = database.withTransaction {
         changeRow(visit, NewFile(name, signature = false)) { now -> edit { if (name in files) this else copy(photos = photos + Photo(name, kind, now)) } }
     }
@@ -71,10 +72,12 @@ class PhoneData @Inject constructor(
     }
 
     suspend fun removePhoto(visit: String, name: String) {
-        val changed = database.withTransaction {
-            changeRow(visit, null) { edit { copy(photos = photos.filterNot { it.file == name }) } }.also { if (it) dao.deleteFile(name) }
+        val unused = database.withTransaction {
+            val changed = changeRow(visit, null) { edit { copy(photos = photos.filterNot { it.file == name }) } }
+            // Another visit may have the same picture from the gallery
+            (changed && dao.visitsWithFile(name) == 0).also { if (it) dao.deleteFile(name) }
         }
-        if (changed) photos.file(name).delete()
+        if (unused) photos.file(name).delete()
     }
 
     private suspend fun changeRow(visit: String, newFile: NewFile?, change: Work.(now: Long) -> Work): Boolean {

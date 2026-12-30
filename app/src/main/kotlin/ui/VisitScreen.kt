@@ -7,6 +7,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.activity.result.contract.ActivityResultContracts.TakePicture
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -88,7 +89,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-data class VisitScreenState(val row: VisitRow, val unsent: Unsent? = null, val last: PastVisit? = null, val badPhoto: Boolean = false)
+/** [photoProblem] is what went wrong with the last photo, and in which part of the visit. */
+data class VisitScreenState(val row: VisitRow, val unsent: Unsent? = null, val last: PastVisit? = null, val photoProblem: Pair<PhotoKind, Int>? = null)
 
 class VisitActions(
     val back: () -> Unit = {},
@@ -109,11 +111,11 @@ class VisitActions(
 class VisitViewModel @Inject constructor(saved: SavedStateHandle, private val data: PhoneData, private val photos: PhotoFiles, private val sender: Sender, private val scope: CoroutineScope) : ViewModel() {
     val id = saved.toRoute<VisitRoute>().id
     private val row = data.visit(id)
-    private val badPhoto = MutableStateFlow(false)
+    private val photoProblem = MutableStateFlow<Pair<PhotoKind, Int>?>(null)
     private val last = row.flatMapLatest { it?.let { row -> pastVisits(data, row.customer) } ?: flowOf(emptyList()) }
 
-    val state = combine(row, data.unsent, last, badPhoto) { row, unsent, past, bad ->
-        row?.let { VisitScreenState(it, unsent[id], past.lastFor(it), bad) }
+    val state = combine(row, data.unsent, last, photoProblem) { row, unsent, past, problem ->
+        row?.let { VisitScreenState(it, unsent[id], past.lastFor(it), problem) }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** The office took the visit back while it was open. */
@@ -128,8 +130,9 @@ class VisitViewModel @Inject constructor(saved: SavedStateHandle, private val da
     fun keepPhoto(kind: PhotoKind, uri: Uri) {
         scope.launch {
             val name = photos.keep(uri)
-            badPhoto.value = name == null
-            if (name != null && data.addPhoto(id, kind, name)) sender.soon()
+            val added = name != null && data.addPhoto(id, kind, name)
+            photoProblem.value = if (added) null else kind to if (name == null) R.string.bad_photo else R.string.same_photo
+            if (added) sender.soon()
         }
     }
 
@@ -225,7 +228,7 @@ fun VisitContent(state: VisitScreenState, zone: ZoneId, actions: VisitActions) {
         LastTime(state.last, zone, actions.history)
         if (work.state == VisitState.WORKING) {
             Checks(state.row, actions.edit)
-            for (kind in PhotoKind.entries) Photos(kind, work, state.badPhoto, actions)
+            for (kind in PhotoKind.entries) Photos(kind, work, state.photoProblem?.takeIf { it.first == kind }?.second, actions)
             Readings(state.row, actions.edit)
             Parts(work, actions.edit)
             Sheet(stringResource(R.string.notes)) {
@@ -291,7 +294,7 @@ private fun Answers(line: CheckLine, answer: CheckAnswer?, choose: (CheckAnswer)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Photos(kind: PhotoKind, work: Work, bad: Boolean, actions: VisitActions) = Sheet(kind.words[language]) {
+private fun Photos(kind: PhotoKind, work: Work, @StringRes problem: Int?, actions: VisitActions) = Sheet(kind.words[language]) {
     val photos = work.photos.filter { it.kind == kind }
     if (photos.isNotEmpty()) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -305,7 +308,7 @@ private fun Photos(kind: PhotoKind, work: Work, bad: Boolean, actions: VisitActi
             }
         }
     }
-    if (bad) Text(stringResource(R.string.bad_photo), color = Paper.pen)
+    problem?.let { Text(stringResource(it), color = Paper.pen) }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SideButton(stringResource(if (kind == PhotoKind.BEFORE) R.string.take_before else R.string.take_after), { actions.takePhoto(kind) }, icon = Icons.camera)
         SideButton(stringResource(R.string.from_gallery), { actions.choosePhoto(kind) }, icon = Icons.picture)

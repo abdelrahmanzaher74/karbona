@@ -95,6 +95,7 @@
     <string name="from_gallery">من الصور</string>
     <string name="remove_photo">شيل الصورة %1$s</string>
     <string name="bad_photo">الصورة ماتحفظتش. جرّب تاني.</string>
+    <string name="same_photo">الصورة دي موجودة في الزيارة قبل كده.</string>
     <string name="readings">القياسات</string>
     <string name="parts">قطع الغيار</string>
     <string name="parts_and_price">القطع والسعر</string>

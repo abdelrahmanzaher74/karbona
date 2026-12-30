@@ -87,6 +87,7 @@
     <string name="from_gallery">From the gallery</string>
     <string name="remove_photo">Remove photo %1$s</string>
     <string name="bad_photo">The photo was not saved. Try again.</string>
+    <string name="same_photo">This visit already has that photo.</string>
     <string name="readings">Readings</string>
     <string name="parts">Parts</string>
     <string name="parts_and_price">Parts and price</string>
